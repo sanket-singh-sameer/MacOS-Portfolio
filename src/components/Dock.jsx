@@ -47,8 +47,6 @@ const Dock = () => {
       );
     dock.addEventListener("mousemove", handleMouseMove);
     dock.addEventListener("mouseleave", resetIcons);
-    dock.addEventListener("mousemove", handelMouseMove);
-    dock.addEventListener("mouseleave", resetIcons);
 
     return () => {
       dock.removeEventListener("mousemove", handleMouseMove);
