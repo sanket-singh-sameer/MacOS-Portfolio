@@ -30,7 +30,7 @@ const Dock = () => {
       });
     };
 
-    const handelMouseMove = (event) => {
+    const handleMouseMove = (event) => {
       const { left } = dock.getBoundingClientRect();
 
       animateIcon(event.clientX - left);
@@ -45,11 +45,13 @@ const Dock = () => {
           ease: "power1.out",
         })
       );
+    dock.addEventListener("mousemove", handleMouseMove);
+    dock.addEventListener("mouseleave", resetIcons);
     dock.addEventListener("mousemove", handelMouseMove);
     dock.addEventListener("mouseleave", resetIcons);
 
     return () => {
-      dock.removeEventListener("mousemove", handelMouseMove);
+      dock.removeEventListener("mousemove", handleMouseMove);
       dock.removeEventListener("mouseleave", resetIcons);
     };
   }, []);

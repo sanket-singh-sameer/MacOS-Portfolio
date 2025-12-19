@@ -33,7 +33,7 @@ const setUpTextHover = (container, type) => {
     });
   };
 
-  const handelMouseMove = (event) => {
+  const handleMouseMove = (event) => {
     const { left } = container.getBoundingClientRect();
     const mouseX = event.clientX - left;
 
@@ -50,11 +50,11 @@ const setUpTextHover = (container, type) => {
       animateLetter(letter, base, 0.3);
     });
 
-  container.addEventListener("mousemove", handelMouseMove);
+  container.addEventListener("mousemove", handleMouseMove);
   container.addEventListener("mouseleave", handleMouseLeave);
 
   return () => {
-    container.removeEventListener("mousemove", handelMouseMove);
+    container.removeEventListener("mousemove", handleMouseMove);
     container.removeEventListener("mouseleave", handleMouseLeave);
   };
 };
